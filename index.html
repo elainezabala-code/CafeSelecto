@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Selecto | Café de Especialidad</title>
+    <!-- Fuentes premium de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    <!-- Iconos FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Hojas de estilos -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ==========================================
+         BARRA DE NAVEGACIÓN
+         ========================================== -->
+    <header class="barra-navegacion">
+    <!-- Contenedor principal de la barra de navegación -->
+                
+        <div class="contenedor nav-contenedor">
+            <a href="#inicio" class="logo-contenedor">
+                <img src="images/logo.jpg" alt="logo Café Selecto" class="logo-img" onerror="this.style.display='none';">
+                <span class="logo-texto">Café Selecto</span>
+            </a>
+            
+            <nav class="menu-enlaces">
+                <a href="#nosotros">Nosotros</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+
+            <div class="nav-iconos">
+                <button class="btn-icon" id="btn-abrir-auth" aria-label="Ingresar o Registrarse">
+                    <i class="fa-solid fa-user"></i>
+                </button>
+                <button class="btn-icon oculto" id="btn-ver-historial" aria-label="Historial de Compras">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                </button>
+                <button class="btn-icon oculto" id="btn-logout" aria-label="Cerrar sesión">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+                <button class="btn-icon" id="btn-abrir-carrito" aria-label="Abrir Carrito">
+                    <img src="images/carrito-1.png" alt="Carrito" class="carrito-icono-img">
+                    <span class="contador-carrito" id="contador-carrito">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <!-- ==========================================
+         SECCIÓN PRINCIPAL (HERO)
+         ========================================== -->
+    <section id="inicio" class="seccion-hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-contenido">
+            <img src="images/logo.jpg" alt="Logo Café Selecto" class="hero-logo-img" onerror="this.style.display='none';">
+            <span class="hero-tag">Café de Especialidad Tostado en Origen</span>
+            <h1 class="hero-titulo">Una experiencia sensorial en cada taza</h1>
+            <p class="hero-descripcion">Seleccionamos granos premium de las mejores regiones caficultoras de Colombia. Tuestes perfectos y frescura garantizada directos a tu hogar.</p>
+            <div class="hero-botones">
+                <a href="#tienda" class="boton boton-primario">Comprar Ahora</a>
+                <a href="#nosotros" class="boton boton-secundario">Nuestra Historia</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SECCIÓN DE TIENDA
+         ========================================== -->
+    <section id="tienda" class="seccion-tienda">
+        <div class="contenedor">
+            <div class="titulo-seccion">
+                <span class="etiqueta">Nuestra Tienda</span>
+                <h2>Catálogo de Especialidad</h2>
+                <p>Granos de café de alta calificación en taza, métodos artesanales y packs de regalo exclusivos.</p>
+            </div>
+
+            <!-- Contenedor del Buscador y Filtros -->
+            <div class="filtros-contenedor">
+                <!-- Barra de búsqueda -->
+                <div class="buscador-caja">
+                    <i class="fa-solid fa-magnifying-glass buscador-icono"></i>
+                    <input type="text" id="input-busqueda" placeholder="Buscar por origen, nombre, notas...">
+                </div>
+
+                <!-- Botones de Categorías principales -->
+                <div class="categorias-tabs">
+                    <button class="tab-btn activo" data-categoria="todos">Todos</button>
+                    <button class="tab-btn" data-categoria="cafe">Cafe</button>
+                    <button class="tab-btn" data-categoria="kits">Kit</button>
+                    <button class="tab-btn" data-categoria="packs">Pack</button>
+                    <button class="tab-btn" data-categoria="utensilios">Utensilios</button>
+                </div>
+
+                <!-- Botón para mostrar filtros avanzados (solo relevante para café) -->
+                <div class="filtros-control">
+                    <button class="btn-toggle-filtros" id="btn-filtros-avanzados">
+                        <i class="fa-solid fa-sliders"></i> Filtros Avanzados
+                    </button>
+                    
+                    <div class="orden-caja">
+                        <label for="select-orden">Ordenar por:</label>
+                        <select id="select-orden">
+                            <option value="predeterminado">Destacados</option>
+                            <option value="precio-menor">Precio: Menor a Mayor</option>
+                            <option value="precio-mayor">Precio: Mayor a Menor</option>
+                            <option value="nombre-az">Nombre: A - Z</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Filtros avanzados desplegables (Café) -->
+                <div class="filtros-avanzados-panel" id="panel-filtros-avanzados">
+                    <div class="grid-filtros-avanzados">
+                        <!-- Origen -->
+                        <div class="grupo-filtro">
+                            <label for="filtro-origen">Región de Origen</label>
+                            <select id="filtro-origen">
+                                <option value="todos">Todos los Orígenes</option>
+                                <option value="Huila">Huila</option>
+                                <option value="Nariño">Nariño</option>
+                                <option value="Antioquia">Antioquia</option>
+                                <option value="Sierra Nevada">Sierra Nevada</option>
+                            </select>
+                        </div>
+                        <!-- Tueste -->
+                        <div class="grupo-filtro">
+                            <label for="filtro-tueste">Nivel de Tueste</label>
+                            <select id="filtro-tueste">
+                                <option value="todos">Todos los Tuestes</option>
+                                <option value="Claro">Claro (Acidez brillante y notas frutales)</option>
+                                <option value="Medio">Medio (Balanceado, notas dulces y chocolate)</option>
+                                <option value="Oscuro">Oscuro (Cuerpo denso, cacao fuerte)</option>
+                            </select>
+                        </div>
+                        <!-- Proceso -->
+                        <div class="grupo-filtro">
+                            <label for="filtro-proceso">Proceso de Beneficio</label>
+                            <select id="filtro-proceso">
+                                <option value="todos">Todos los Procesos</option>
+                                <option value="Lavado">Lavado (Limpio y clásico)</option>
+                                <option value="Natural">Natural (Frutal e intenso)</option>
+                                <option value="Honey">Honey (Dulce y meloso)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="limpiar-filtros-caja">
+                        <button id="btn-limpiar-filtros" class="boton-link">Limpiar Todos los Filtros</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid dinámico de productos -->
+            <div class="productos-grid" id="productos-grid">
+                <!-- Los productos se cargarán dinámicamente mediante JS -->
+                <div class="productos-loading">
+                    <i class="fa-solid fa-spinner fa-spin"></i> Cargando productos de especialidad...
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SECCIÓN NUESTRA HISTORIA / NOSOTROS
+         ========================================== -->
+    <section id="nosotros" class="seccion-nosotros">
+        <div class="contenedor nosotros-grid">
+            <div class="nosotros-texto">
+                <span class="etiqueta">Nuestra Esencia</span>
+                <h2>Pasión por los Orígenes Únicos</h2>
+                <p>En <strong>Café Selecto</strong>, entendemos que el café de especialidad no es solo una bebida, sino un viaje sensorial. Trabajamos codo a codo con caficultores locales en microclimas colombianos para traerte lotes seleccionados con puntajes de taza superiores a 84 puntos de la SCA (Specialty Coffee Association).</p>
+                <p>Nuestros maestros tostadores aplican perfiles de tueste personalizados a cada origen para liberar las notas ocultas de frutas, flores, caramelo y chocolate de cada grano. Creemos firmemente en el comercio justo, la trazabilidad absoluta y la sustentabilidad ambiental.</p>
+                <div class="nosotros-features">
+                    <div class="feature-item">
+                        <i class="fa-solid fa-seedling"></i>
+                        <div>
+                            <h4>100% Trazable</h4>
+                            <p>Conoce la finca, variedad, proceso y altura de cada lote.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa-solid fa-fire"></i>
+                        <div>
+                            <h4>Tueste Fresco</h4>
+                            <p>Tostamos semanalmente en pequeños lotes artesanales.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="nosotros-imagen-bloque">
+                <img src="images/cafe-11.jpg" alt="Café de especialidad en preparación" class="nosotros-img" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=800&auto=format&fit=crop';">
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SECCIÓN DE CONTACTO
+         ========================================== -->
+    <section id="contacto" class="seccion-contacto">
+        <div class="contenedor contacto-grid">
+            <div class="contacto-info">
+                <span class="etiqueta">Contáctanos</span>
+                <h2>Estemos en Contacto</h2>
+                <p>¿Tienes dudas sobre qué molienda elegir para tu cafetera o deseas realizar pedidos corporativos? Escríbenos, nuestro equipo de baristas expertos te asesorará.</p>
+                
+                <div class="detalles-contacto">
+                    <div class="info-linea">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <p><strong>Showroom:</strong> Calle 85 # 12-45, Bogotá, Colombia</p>
+                    </div>
+                    <div class="info-linea">
+                        <i class="fa-solid fa-phone"></i>
+                        <p><strong>WhatsApp / Teléfono:</strong> +57 (310) 987-6543</p>
+                    </div>
+                    <div class="info-linea">
+                        <i class="fa-solid fa-envelope"></i>
+                        <p><strong>Correo:</strong> contacto@cafeselecto.co</p>
+                    </div>
+                    <div class="info-linea">
+                        <i class="fa-solid fa-clock"></i>
+                        <p><strong>Horario de Atención:</strong> Lunes a Sábados: 8:00 AM - 7:00 PM | Domingos: 9:00 AM - 5:00 PM</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contacto-formulario-caja">
+                <h3>Envíanos un Mensaje</h3>
+                <form id="form-contacto" onsubmit="event.preventDefault(); alert('¡Gracias por contactarte con Café Selecto! Un barista de nuestro equipo te responderá muy pronto.'); this.reset();">
+                    <div class="grupo-input">
+                        <label for="form-nombre">Nombre Completo</label>
+                        <input type="text" id="form-nombre" required placeholder="Ej. Juan Pérez">
+                    </div>
+                    <div class="grupo-input">
+                        <label for="form-correo">Correo Electrónico</label>
+                        <input type="email" id="form-correo" required placeholder="ejemplo@correo.com">
+                    </div>
+                    <div class="grupo-input">
+                        <label for="form-mensaje">¿Cómo te podemos ayudar?</label>
+                        <textarea id="form-mensaje" rows="4" required placeholder="Cuéntanos qué café o método te interesa..."></textarea>
+                    </div>
+                    <button type="submit" class="boton boton-primario boton-bloque">Enviar Mensaje</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         CARRITO DE COMPRAS (SIDEBAR)
+         ========================================== -->
+    <div class="carrito-overlay" id="carrito-overlay"></div>
+    <aside class="carrito-drawer" id="carrito-drawer">
+        <div class="carrito-cabecera">
+            <h3><img src="images/carrito-1.png" alt="Carrito" class="carrito-drawer-icono-img"> Tu Carrito</h3>
+            <button class="btn-cerrar" id="btn-cerrar-carrito" aria-label="Cerrar Carrito">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        
+        <!-- Lista de Items en el carrito -->
+        <div class="carrito-items" id="carrito-items">
+            <!-- Cargado dinámicamente -->
+            <div class="carrito-vacio">
+                <i class="fa-solid fa-mug-hot"></i>
+                <p>Tu carrito está vacío.</p>
+                <a href="#tienda" class="boton boton-secundario btn-ir-tienda" id="btn-comenzar-compra">Explorar Tienda</a>
+            </div>
+        </div>
+        
+        <!-- Totales y Pago -->
+        <div class="carrito-footer" id="carrito-footer">
+            <div class="resumen-linea">
+                <span>Subtotal:</span>
+                <span id="carrito-subtotal">COP $0</span>
+            </div>
+            <div class="resumen-linea">
+                <span>Envío:</span>
+                <span id="carrito-envio">COP $8.000</span>
+            </div>
+            <div class="resumen-linea total">
+                <span>Total:</span>
+                <span id="carrito-total">COP $0</span>
+            </div>
+            <button class="boton boton-primario boton-bloque btn-checkout" id="btn-proceder-pago">
+                Proceder al Pago <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==========================================
+         MODAL DE DETALLE DE PRODUCTO
+         ========================================== -->
+    <div class="modal-overlay" id="product-modal">
+        <div class="modal-contenedor">
+            <button class="btn-cerrar-modal" id="btn-cerrar-modal-prod">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="modal-cuerpo" id="modal-detalle-cuerpo">
+                <!-- Cargado dinámicamente por JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MODAL DE CHECKOUT
+         ========================================== -->
+    <div class="modal-overlay" id="checkout-modal">
+        <div class="modal-contenedor checkout-contenedor">
+            <button class="btn-cerrar-modal" id="btn-cerrar-modal-checkout">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <div class="checkout-pasos-cabecera">
+                <div class="paso activo" id="cabecera-paso-1">1. Envío</div>
+                <div class="paso" id="cabecera-paso-2">2. Pago</div>
+                <div class="paso" id="cabecera-paso-3">3. Confirmación</div>
+            </div>
+            
+            <div class="checkout-cuerpo">
+                <!-- Paso 1: Información de Envío -->
+                <form id="form-checkout-envio" class="checkout-paso-form activo">
+                    <h3>Datos de Despacho</h3>
+                    <div class="grupo-input-fila">
+                        <div class="grupo-input">
+                            <label for="chk-nombre">Nombre Completo *</label>
+                            <input type="text" id="chk-nombre" required placeholder="Ej. Camila Torres">
+                        </div>
+                        <div class="grupo-input">
+                            <label for="chk-telefono">Teléfono de Contacto *</label>
+                            <input type="tel" id="chk-telefono" required placeholder="Ej. 3101234567">
+                        </div>
+                    </div>
+                    <div class="grupo-input">
+                        <label for="chk-email">Correo Electrónico *</label>
+                        <input type="email" id="chk-email" required placeholder="camila@correo.com">
+                    </div>
+                    <div class="grupo-input">
+                        <label for="chk-direccion">Dirección de Entrega *</label>
+                        <input type="text" id="chk-direccion" required placeholder="Ej. Calle 10 # 5-20 Apto 402">
+                    </div>
+                    <div class="grupo-input-fila">
+                        <div class="grupo-input">
+                            <label for="chk-ciudad">Ciudad *</label>
+                            <input type="text" id="chk-ciudad" required placeholder="Ej. Bogotá">
+                        </div>
+                        <div class="grupo-input">
+                            <label for="chk-barrio">Barrio / Comuna *</label>
+                            <input type="text" id="chk-barrio" required placeholder="Ej. Palermo">
+                        </div>
+                    </div>
+                    <div class="checkout-acciones">
+                        <button type="submit" class="boton boton-primario">Siguiente: Pago <i class="fa-solid fa-credit-card"></i></button>
+                    </div>
+                </form>
+
+                <!-- Paso 2: Método de Pago -->
+                <div id="form-checkout-pago" class="checkout-paso-form">
+                    <h3>Selecciona un Método de Pago</h3>
+                    <div class="metodos-pago-opciones">
+                        <label class="opcion-pago">
+                            <input type="radio" name="metodo-pago" value="tarjeta" checked>
+                            <span class="opcion-pago-contenido">
+                                <i class="fa-solid fa-credit-card"></i>
+                                <span>Tarjeta de Crédito / Débito</span>
+                            </span>
+                        </label>
+                        <label class="opcion-pago">
+                            <input type="radio" name="metodo-pago" value="pse">
+                            <span class="opcion-pago-contenido">
+                                <i class="fa-solid fa-building-columns"></i>
+                                <span>Transferencia Bancaria (PSE)</span>
+                            </span>
+                        </label>
+                        <label class="opcion-pago">
+                            <input type="radio" name="metodo-pago" value="contraentrega">
+                            <span class="opcion-pago-contenido">
+                                <i class="fa-solid fa-truck-ramp-box"></i>
+                                <span>Pago Contra Entrega</span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- Detalles del pago con Tarjeta -->
+                    <div class="detalles-pago-form" id="detalles-pago-tarjeta">
+                        <div class="grupo-input">
+                            <label for="cc-numero">Número de Tarjeta</label>
+                            <input type="text" id="cc-numero" placeholder="4000 1234 5678 9010" maxlength="19">
+                        </div>
+                        <div class="grupo-input-fila">
+                            <div class="grupo-input">
+                                <label for="cc-exp">Fecha de Expiración</label>
+                                <input type="text" id="cc-exp" placeholder="MM/AA" maxlength="5">
+                            </div>
+                            <div class="grupo-input">
+                                <label for="cc-cvv">Código de Seguridad (CVV)</label>
+                                <input type="password" id="cc-cvv" placeholder="123" maxlength="4">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detalles PSE -->
+                    <div class="detalles-pago-form" id="detalles-pago-pse" style="display: none;">
+                        <div class="grupo-input">
+                            <label for="pse-banco">Selecciona tu Banco</label>
+                            <select id="pse-banco">
+                                <option value="bancolombia">Bancolombia</option>
+                                <option value="davivienda">Davivienda</option>
+                                <option value="banco-de-bogota">Banco de Bogotá</option>
+                                <option value="nequi">Nequi</option>
+                                <option value="daviplata">Daviplata</option>
+                                <option value="bbva">BBVA Colombia</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Detalles Contra Entrega -->
+                    <div class="detalles-pago-form" id="detalles-pago-contraentrega" style="display: none;">
+                        <p class="alerta-pago"><i class="fa-solid fa-circle-info"></i> Paga en efectivo o con datáfono al recibir el producto en tu dirección.</p>
+                    </div>
+
+                    <div class="resumen-pedido-checkout">
+                        <h4>Resumen del Pedido</h4>
+                        <div class="resumen-checkout-totales">
+                            <div><span>Subtotal:</span> <strong id="chk-resumen-subtotal">COP $0</strong></div>
+                            <div><span>Envío:</span> <strong id="chk-resumen-envio">COP $8.000</strong></div>
+                            <hr>
+                            <div class="total-destacado"><span>Total a Pagar:</span> <strong id="chk-resumen-total">COP $0</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="checkout-acciones">
+                        <button type="button" class="boton boton-secundario" id="btn-volver-envio"><i class="fa-solid fa-arrow-left"></i> Atrás</button>
+                        <button type="button" class="boton boton-primario" id="btn-finalizar-compra">Finalizar Compra <i class="fa-solid fa-check"></i></button>
+                    </div>
+                </div>
+
+                <!-- Paso 3: Confirmación de Éxito -->
+                <div id="checkout-exito" class="checkout-paso-form text-center">
+                    <div class="icono-exito">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <h2>¡Pedido Recibido!</h2>
+                    <p class="chk-orden-num">Código de Orden: <span id="orden-codigo">CS-2026-9871</span></p>
+                    <p class="chk-descripcion-exito">Muchas gracias por comprar en <strong>Café Selecto</strong>. Hemos enviado un correo a <span id="orden-email">tu-correo@ejemplo.com</span> con los detalles de tu compra y la guía de seguimiento del envío.</p>
+                    <p class="chk-consejo">☕ ¡Tu café de especialidad está en camino y pronto se estará tostando y moliendo especialmente para ti!</p>
+                    <div class="checkout-acciones centrado">
+                        <button class="boton boton-primario" id="btn-checkout-cerrar-tienda">Seguir Comprando</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         PIE DE PÁGINA (FOOTER)
+         ========================================== -->
+    <footer class="pie-pagina">
+        <div class="contenedor footer-grid">
+            <div class="footer-marca">
+                <div class="logo-contenedor footer-logo">
+                    <img src="images/logo.jpg" alt="Logo Café Selecto" class="logo-img" onerror="this.style.display='none';">
+                    <span class="logo-texto">Café Selecto</span>
+                </div>
+                <p class="footer-desc">Plataforma premium de distribución de café de especialidad y accesorios de preparación artesanal en toda Colombia.</p>
+                <div class="redes-sociales">
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-enlaces">
+                <h4>Enlaces Rápidos</h4>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-newsletter">
+                <h4>Newsletter Cafetera</h4>
+                <p>Recibe ofertas especiales de micro-lotes exclusivos y guías de preparación.</p>
+                <form class="form-newsletter" onsubmit="event.preventDefault(); alert('¡Te has suscrito con éxito a la newsletter de Café Selecto!'); this.reset();">
+                    <input type="email" placeholder="Tu correo electrónico" required>
+                    <button type="submit" aria-label="Suscribirse"><i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-derechos">
+            <p>&copy; 2026 Café Selecto. Todos los derechos reservados. Diseñado con pasión por el café especial. ☕</p>
+        </div>
+    </footer>
+
+    <!-- Contenedor de Toasts para notificaciones dinámicas -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Modal de Autenticación -->
+    <div class="modal-overlay" id="auth-modal">
+        <div class="modal-contenedor auth-contenedor">
+            <button class="btn-cerrar-modal" id="btn-cerrar-auth" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+            <div class="auth-modal-body">
+                <div class="auth-modal-header">
+                    <span class="auth-kicker">Acceso seguro</span>
+                    <h3 id="auth-modal-title">Bienvenido a Café Selecto</h3>
+                    <p class="auth-subtitle">Ingresa para comprar más rápido, guardar tus pedidos y ver tu historial.</p>
+                </div>
+                <div class="auth-switches" role="tablist" aria-label="Opciones de autenticación">
+                    <button type="button" class="auth-switch activo" id="auth-toggle-login">Ingresar</button>
+                    <button type="button" class="auth-switch" id="auth-toggle-register">Registro</button>
+                </div>
+
+                <form id="auth-form-login" class="auth-form activo">
+                    <div class="auth-input">
+                        <input type="email" id="login-email" placeholder="Email" required>
+                        <i class="fa-regular fa-envelope"></i>
+                    </div>
+                    <div class="auth-input">
+                        <input type="password" id="login-password" placeholder="Contraseña" required>
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <button type="submit" class="boton boton-primario auth-submit">Ingresar</button>
+                    <p class="auth-switch-text">¿No tienes cuenta? <a href="#" id="switch-to-register">Regístrate</a></p>
+                </form>
+
+                <form id="auth-form-register" class="auth-form oculto">
+                    <div class="auth-input">
+                        <input type="text" id="register-name" placeholder="Nombre" required>
+                        <i class="fa-regular fa-user"></i>
+                    </div>
+                    <div class="auth-input">
+                        <input type="email" id="register-email" placeholder="Email" required>
+                        <i class="fa-regular fa-envelope"></i>
+                    </div>
+                    <div class="auth-input">
+                        <input type="password" id="register-password" placeholder="Contraseña" minlength="6" required>
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <button type="submit" class="boton boton-primario auth-submit">Crear cuenta</button>
+                    <p class="auth-switch-text">¿Ya tienes cuenta? <a href="#" id="switch-to-login">Ingresa</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Historial de Compras -->
+    <div class="modal-overlay" id="historial-modal">
+        <div class="modal-contenedor">
+            <button class="btn-cerrar-modal" id="btn-cerrar-historial" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+            <div class="detalle-cuerpo-grid" style="padding:2rem;">
+                <h3>Historial de Compras</h3>
+                <div id="historial-body" class="historial-body">
+                    <p>Cargando historial...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs y configuración -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
